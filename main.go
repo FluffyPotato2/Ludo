@@ -29,8 +29,9 @@ func init() {
 // and starts a goroutine that emits a time-based event every second. It subsequently runs the application and
 // logs any error that might occur.
 func main() {
-	apiClient := api.NewClient("sessionToken", "refreshToken")
-	apiClient.Join(4051)
+	apiClient := api.NewClientWithTokens("", "")
+	_ = apiClient.GetPlaces()
+
 	// Create a new Wails application by providing the necessary options.
 	// Variables 'Name' and 'Description' are for application metadata.
 	// 'Assets' configures the asset server with the 'FS' variable pointing to the frontend files.

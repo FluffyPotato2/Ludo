@@ -1,0 +1,52 @@
+package api
+
+import (
+	"bytes"
+	"encoding/json"
+	"io"
+	"log"
+	"net/http"
+)
+
+func (c *Client) Login(cfToken string, user string, password string) {
+	creds := &LoginRequest{
+		Identifier:   user,
+		Password:     password,
+		CaptchaToken: cfToken,
+	}
+
+	payload, err := json.Marshal(creds)
+	if err != nil {
+		log.Printf("Failed to marshal login request, err: %v", err)
+		return
+	}
+
+	resp := c.CreateNewRequestWithBody("/auth/login", http.MethodPost, bytes.NewBuffer(payload))
+	defer resp.Body.Close()
+
+	data, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.Printf("Failed to read login response, err: %v", err)
+	}
+
+	var response LoginMfaResponse
+	json.Unmarshal(data, &response)
+
+	if response.MfaRequired {
+		// show mfa screen
+	} else {
+		var loggedin LoginSuccessful
+		json.Unmarshal(data, &loggedin)
+
+		c.SessionToken = loggedin.Token
+		c.RefreshToken = loggedin.RefreshToken
+		c.User = &loggedin.User
+
+		// show discovery ui
+	}
+}
+
+func (c *Client) SetTokens(sessionToken string, refreshToken string) {
+	c.SessionToken = sessionToken
+	c.RefreshToken = refreshToken
+}

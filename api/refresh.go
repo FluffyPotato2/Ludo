@@ -4,10 +4,11 @@ import (
 	"encoding/json"
 	"io"
 	"log"
+	"net/http"
 )
 
 func (c *Client) RequestRefresh() {
-	resp := c.CreateNewRequest("/auth/refresh")
+	resp := c.CreateNewRequest("/auth/refresh", http.MethodPost)
 	defer resp.Body.Close()
 
 	data, err := io.ReadAll(resp.Body)
@@ -21,4 +22,5 @@ func (c *Client) RequestRefresh() {
 
 	c.SessionToken = refreshResponse.Token
 	c.RefreshToken = refreshResponse.RefreshToken
+
 }
