@@ -1,6 +1,8 @@
 <script setup>
     import { ref } from 'vue'
-import { Client } from '../../bindings/LudoLauncher/api';
+    import { Client } from '../../bindings/LudoLauncher/api';
+    import { Application } from '@wailsio/runtime';
+    import { Events } from '@wailsio/runtime';
 
     const sessionToken = ref("")
     const refreshToken = ref("")
@@ -9,6 +11,10 @@ import { Client } from '../../bindings/LudoLauncher/api';
         console.log(sessionToken.value)
         Client.SetTokens(sessionToken.value, refreshToken.value)
     }
+
+    Events.On("logged-in", (isLoggedIn) => {
+        window.SetURL("frontend/src/pages/Games.vue")
+    })    
 
 </script>
 

@@ -6,6 +6,38 @@
 // @ts-ignore: Unused imports
 import { Create as $Create } from "@wailsio/runtime";
 
+export class GetPlacesResponse {
+    /**
+     * Creates a new GetPlacesResponse instance.
+     * @param {Partial<GetPlacesResponse>} [$$source = {}] - The source object to create the GetPlacesResponse.
+     */
+    constructor($$source = {}) {
+        if (!("places" in $$source)) {
+            /**
+             * @member
+             * @type {Place[]}
+             */
+            this["places"] = [];
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new GetPlacesResponse instance from a string or object.
+     * @param {any} [$$source = {}]
+     * @returns {GetPlacesResponse}
+     */
+    static createFrom($$source = {}) {
+        const $$createField0_0 = $$createType1;
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        if ("places" in $$parsedSource) {
+            $$parsedSource["places"] = $$createField0_0($$parsedSource["places"]);
+        }
+        return new GetPlacesResponse(/** @type {Partial<GetPlacesResponse>} */($$parsedSource));
+    }
+}
+
 export class Place {
     /**
      * Creates a new Place instance.
@@ -148,7 +180,7 @@ export class Place {
      * @returns {Place}
      */
     static createFrom($$source = {}) {
-        const $$createField16_0 = $$createType0;
+        const $$createField16_0 = $$createType2;
         let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
         if ("content_warnings" in $$parsedSource) {
             $$parsedSource["content_warnings"] = $$createField16_0($$parsedSource["content_warnings"]);
@@ -158,4 +190,6 @@ export class Place {
 }
 
 // Private type creation functions
-const $$createType0 = $Create.Array($Create.Any);
+const $$createType0 = Place.createFrom;
+const $$createType1 = $Create.Array($$createType0);
+const $$createType2 = $Create.Array($Create.Any);

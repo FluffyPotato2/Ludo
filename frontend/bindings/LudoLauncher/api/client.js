@@ -19,27 +19,29 @@ import * as $models from "./models.js";
 
 /**
  * @param {string} url
+ * @param {string} method
  * @returns {$CancellablePromise<http$0.Response | null>}
  */
-export function CreateNewRequest(url) {
-    return $Call.ByID(2909895158, url).then(/** @type {($result: any) => any} */(($result) => {
+export function CreateNewRequest(url, method) {
+    return $Call.ByID(2909895158, url, method).then(/** @type {($result: any) => any} */(($result) => {
         return $$createType1($result);
     }));
 }
 
 /**
  * @param {string} url
+ * @param {string} method
  * @param {io$0.Reader} body
  * @returns {$CancellablePromise<http$0.Response | null>}
  */
-export function CreateNewRequestWithBody(url, body) {
-    return $Call.ByID(1100250134, url, body).then(/** @type {($result: any) => any} */(($result) => {
+export function CreateNewRequestWithBody(url, method, body) {
+    return $Call.ByID(1100250134, url, method, body).then(/** @type {($result: any) => any} */(($result) => {
         return $$createType1($result);
     }));
 }
 
 /**
- * @returns {$CancellablePromise<$models.Place[]>}
+ * @returns {$CancellablePromise<$models.GetPlacesResponse | null>}
  */
 export function GetPlaces() {
     return $Call.ByID(1983217351).then(/** @type {($result: any) => any} */(($result) => {
@@ -92,5 +94,5 @@ export function SetTokens(sessionToken, refreshToken) {
 // Private type creation functions
 const $$createType0 = http$0.Response.createFrom;
 const $$createType1 = $Create.Nullable($$createType0);
-const $$createType2 = $models.Place.createFrom;
-const $$createType3 = $Create.Array($$createType2);
+const $$createType2 = $models.GetPlacesResponse.createFrom;
+const $$createType3 = $Create.Nullable($$createType2);

@@ -8,5 +8,6 @@ export {
 };
 
 export {
+    GetPlacesResponse,
     Place
 } from "./models.js";

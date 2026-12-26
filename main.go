@@ -22,7 +22,7 @@ func init() {
 	// Register a custom event whose associated data type is string.
 	// This is not required, but the binding generator will pick up registered events
 	// and provide a strongly typed JS/TS API for them.
-	application.RegisterEvent[string]("time")
+	application.RegisterEvent[bool]("logged-in")
 }
 
 // main function serves as the application's entry point. It initializes the application, creates a window,
@@ -30,8 +30,6 @@ func init() {
 // logs any error that might occur.
 func main() {
 	apiClient := api.NewClientWithTokens("", "")
-	_ = apiClient.GetPlaces()
-
 	// Create a new Wails application by providing the necessary options.
 	// Variables 'Name' and 'Description' are for application metadata.
 	// 'Assets' configures the asset server with the 'FS' variable pointing to the frontend files.
@@ -50,6 +48,7 @@ func main() {
 			ApplicationShouldTerminateAfterLastWindowClosed: true,
 		},
 	})
+	apiClient.App = app
 
 	// Create a new window with the necessary options.
 	// 'Title' is the title of the window.

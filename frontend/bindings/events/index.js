@@ -7,7 +7,7 @@
 import "../github.com/wailsapp/wails/v3/internal/eventcreate.js";
 
 /**
- * Name of the custom event "time".
+ * Name of the custom event "logged-in".
  */
-export const Time = "time";
+export const LoggedIn = "logged-in";
 

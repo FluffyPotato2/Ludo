@@ -9,6 +9,8 @@ import (
 	"os/exec"
 	"runtime"
 	"time"
+
+	"github.com/wailsapp/wails/v3/pkg/application"
 )
 
 type Client struct {
@@ -16,6 +18,7 @@ type Client struct {
 	ApiURL    string
 	ApiClient *http.Client
 
+	App          *application.App
 	User         *User
 	SessionToken string
 	RefreshToken string
@@ -92,6 +95,7 @@ func NewClient() *Client {
 		ApiURL:    "https://api.luduvo.com",
 		ApiClient: &http.Client{Timeout: 15 * time.Second},
 
+		App:          &application.App{},
 		SessionToken: "sessionToken",
 		RefreshToken: "refreshToken",
 	}
@@ -109,8 +113,8 @@ func NewClientWithTokens(sessionToken string, refreshToken string) *Client {
 		SiteURL: "https://luduvo.com",
 		ApiURL:  "https://api.luduvo.com",
 
-		ApiClient: &http.Client{Timeout: 15 * time.Second},
-
+		ApiClient:    &http.Client{Timeout: 15 * time.Second},
+		App:          &application.App{},
 		User:         &User{},
 		SessionToken: sessionToken,
 		RefreshToken: refreshToken,

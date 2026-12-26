@@ -42,11 +42,13 @@ func (c *Client) Login(cfToken string, user string, password string) {
 		c.RefreshToken = loggedin.RefreshToken
 		c.User = &loggedin.User
 
-		// show discovery ui
+		c.App.Event.Emit("logged-in", true)
 	}
 }
 
 func (c *Client) SetTokens(sessionToken string, refreshToken string) {
 	c.SessionToken = sessionToken
 	c.RefreshToken = refreshToken
+
+	c.App.Event.Emit("logged-in", true)
 }
