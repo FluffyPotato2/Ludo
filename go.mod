@@ -1,4 +1,4 @@
-module changeme
+module LudoLauncher
 
 go 1.26.0
 
