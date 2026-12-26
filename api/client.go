@@ -1,6 +1,7 @@
 package api
 
 import (
+	"context"
 	"fmt"
 	"log"
 	"net"
@@ -84,6 +85,30 @@ func (a *AuthTrip) RoundTrip(req *http.Request) (*http.Response, error) {
 	}
 
 	return resp, nil
+}
+
+func (c *Client) CreateNewRequest(url string) *http.Response {
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, c.ApiURL+url, nil)
+	if err != nil {
+		log.Printf("Failed to create request: %v", err)
+		return nil
+	}
+
+	resp, err := c.ApiClient.Do(req)
+	if err != nil {
+		log.Printf("Background request failed: %v", err)
+		return nil
+	}
+
+	if resp.StatusCode != http.StatusOK {
+		log.Printf("Request failed with response code: %v", resp.StatusCode)
+		return nil
+	}
+
+	return resp
 }
 
 func NewClient(sessionToken string, refreshToken string) *Client {

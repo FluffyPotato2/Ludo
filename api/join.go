@@ -1,38 +1,15 @@
 package api
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
 	"io"
 	"log"
-	"net/http"
-	"time"
 )
 
 func (c *Client) Join(placeId int) {
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-	defer cancel()
-
-	url := fmt.Sprintf(c.ApiURL+"/places/%d/join?ref=ludo", placeId)
-
-	req, err := http.NewRequestWithContext(ctx, http.MethodPost, url, nil)
-	if err != nil {
-		log.Printf("Failed to create request: %v", err)
-		return
-	}
-
-	resp, err := c.ApiClient.Do(req)
-	if err != nil {
-		log.Printf("Background request failed: %v", err)
-		return
-	}
+	resp := c.CreateNewRequest(fmt.Sprintf("/places/%d/join?ref=ludo", placeId))
 	defer resp.Body.Close()
-
-	if resp.StatusCode != http.StatusOK {
-		log.Printf("Request failed with response code: %v", resp.StatusCode)
-		return
-	}
 
 	data, err := io.ReadAll(resp.Body)
 	if err != nil {

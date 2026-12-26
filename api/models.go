@@ -11,3 +11,8 @@ type JoinResponse struct {
 	ContentWarnings []string `json:"content_warnings"`
 	PurchaseToken   string   `json:"purchase_token"`
 }
+
+type RefreshResponse struct {
+	Token        string `json:"token"`
+	RefreshToken string `json:"refresh_token"`
+}

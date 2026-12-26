@@ -1,7 +1,7 @@
 package main
 
 import (
-	"changeme/api"
+	"LudoLauncher/api"
 	"embed"
 
 	"log"
@@ -29,7 +29,7 @@ func init() {
 // and starts a goroutine that emits a time-based event every second. It subsequently runs the application and
 // logs any error that might occur.
 func main() {
-	apiClient := api.NewClient("sessionToken", "refreshToken")
+	apiClient := api.NewClient("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoyMDYxMywidXNlcm5hbWUiOiJGbHVmZnlQb3RhdG8iLCJyb2xlIjoicGxheWVyIiwidG9rZW5fdmVyc2lvbiI6MCwiZGlkIjoiZTg2MmU3NmIwMjk5ZjgxMzI0ZGQ2OTJjYTRkNWE0NGUiLCJleHAiOjE3OTgzMDAzMDYsImlhdCI6MTc5ODI3MTUwNn0.nx3G_zfDUuC61uV8UP5gAgjcmdtSvQHU6pPpbHMybSk", "refreshToken")
 	apiClient.Join(4051)
 	// Create a new Wails application by providing the necessary options.
 	// Variables 'Name' and 'Description' are for application metadata.
