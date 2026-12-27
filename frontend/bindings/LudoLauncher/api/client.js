@@ -61,10 +61,11 @@ export function JoinPlace(placeId) {
  * @param {string} cfToken
  * @param {string} user
  * @param {string} password
+ * @param {boolean} rememberMe
  * @returns {$CancellablePromise<void>}
  */
-export function Login(cfToken, user, password) {
-    return $Call.ByID(121414202, cfToken, user, password);
+export function Login(cfToken, user, password, rememberMe) {
+    return $Call.ByID(121414202, cfToken, user, password, rememberMe);
 }
 
 /**

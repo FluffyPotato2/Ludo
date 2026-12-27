@@ -8,7 +8,6 @@
     const refreshToken = ref("")
 
     async function onLogin() {
-        console.log(sessionToken.value)
         Client.SetTokens(sessionToken.value, refreshToken.value)
     }
 
@@ -19,13 +18,15 @@
 </script>
 
 <template>
-    <div class="flex flex-col items-start">
-        <label for="sessionToken"></label>
-        <UInput id="sessionToken" v-model="sessionToken"/>
+    <div class="flex flex-col min-h-screen items-left justify-center gap-2 mx-10">
+        <h1 class="text-4xl font-bold">Login into Ludo</h1>
+        
+        <label for="sessionToken">Session Token</label>
+        <UInput class="w-1/2" id="sessionToken" v-model="sessionToken"/>
 
-        <label for="refreshToken"></label>
-        <UInput id="refreshToken" v-model="refreshToken"/>
+        <label for="refreshToken">Refresh Token</label>
+        <UInput class="w-1/2" id="refreshToken" v-model="refreshToken"/>
 
-        <UButton @click="onLogin">Login</UButton>
+        <UButton @click="onLogin" class="w-1/2 justify-center text-white">Login</UButton>
     </div>
 </template>

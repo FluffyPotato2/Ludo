@@ -8,10 +8,11 @@ import (
 	"net/http"
 )
 
-func (c *Client) Login(cfToken string, user string, password string) {
+func (c *Client) Login(cfToken string, user string, password string, rememberMe bool) {
 	creds := &LoginRequest{
 		Identifier:   user,
 		Password:     password,
+		RememberMe:   rememberMe,
 		CaptchaToken: cfToken,
 	}
 
@@ -33,7 +34,7 @@ func (c *Client) Login(cfToken string, user string, password string) {
 	json.Unmarshal(data, &response)
 
 	if response.MfaRequired {
-		// show mfa screen
+		c.App.Event.Emit("mfa", response)
 	} else {
 		var loggedin LoginSuccessful
 		json.Unmarshal(data, &loggedin)

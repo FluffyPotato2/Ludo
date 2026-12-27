@@ -38,6 +38,41 @@ export class GetPlacesResponse {
     }
 }
 
+export class LoginMfaResponse {
+    /**
+     * Creates a new LoginMfaResponse instance.
+     * @param {Partial<LoginMfaResponse>} [$$source = {}] - The source object to create the LoginMfaResponse.
+     */
+    constructor($$source = {}) {
+        if (!("mfa_required" in $$source)) {
+            /**
+             * @member
+             * @type {boolean}
+             */
+            this["mfa_required"] = false;
+        }
+        if (!("mfa_token" in $$source)) {
+            /**
+             * @member
+             * @type {string}
+             */
+            this["mfa_token"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new LoginMfaResponse instance from a string or object.
+     * @param {any} [$$source = {}]
+     * @returns {LoginMfaResponse}
+     */
+    static createFrom($$source = {}) {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new LoginMfaResponse(/** @type {Partial<LoginMfaResponse>} */($$parsedSource));
+    }
+}
+
 export class Place {
     /**
      * Creates a new Place instance.

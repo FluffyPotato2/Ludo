@@ -5,10 +5,15 @@
 // @ts-ignore: Unused imports
 import type { Events } from "@wailsio/runtime";
 
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore: Unused imports
+import type * as api$0 from "../../../../../LudoLauncher/api/models.js";
+
 declare module "@wailsio/runtime" {
     namespace Events {
         interface CustomEvents {
             "logged-in": boolean;
+            "mfa": api$0.LoginMfaResponse;
         }
     }
 }

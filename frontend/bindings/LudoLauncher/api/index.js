@@ -9,5 +9,6 @@ export {
 
 export {
     GetPlacesResponse,
+    LoginMfaResponse,
     Place
 } from "./models.js";

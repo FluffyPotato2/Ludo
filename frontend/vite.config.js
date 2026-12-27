@@ -14,7 +14,20 @@ export default defineConfig({
   plugins: [
     vue(), 
     wails("./bindings"),
-    ui(),
     tailwindcss(),
+    ui({
+      ui: {
+        colors: {
+          primary: 'cobalt',
+          secondary: 'cobalt-gray',
+          success: 'green',
+          info: 'cyan',
+          warning: 'amber',
+          error: 'red',
+          neutral: 'cobalt-gray'
+        }
+      }
+    })
+
   ],
 });

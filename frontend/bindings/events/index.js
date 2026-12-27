@@ -11,3 +11,8 @@ import "../github.com/wailsapp/wails/v3/internal/eventcreate.js";
  */
 export const LoggedIn = "logged-in";
 
+/**
+ * Name of the custom event "mfa".
+ */
+export const Mfa = "mfa";
+

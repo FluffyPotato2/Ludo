@@ -139,16 +139,16 @@ export class Certificate {
             /**
              * Validity bounds.
              * @member
-             * @type {string}
+             * @type {Date}
              */
-            this["NotBefore"] = "0001-01-01T00:00:00.000Z";
+            this["NotBefore"] = new Date("0001-01-01T00:00:00.000Z");
         }
         if (!("NotAfter" in $$source)) {
             /**
              * @member
-             * @type {string}
+             * @type {Date}
              */
-            this["NotAfter"] = "0001-01-01T00:00:00.000Z";
+            this["NotAfter"] = new Date("0001-01-01T00:00:00.000Z");
         }
         if (!("KeyUsage" in $$source)) {
             /**
@@ -535,6 +535,8 @@ export class Certificate {
         const $$createField6_0 = $Create.ByteSlice;
         const $$createField12_0 = $$createType0;
         const $$createField13_0 = $$createType0;
+        const $$createField14_0 = $Create.DateFromTime;
+        const $$createField14_1 = $Create.DateFromTime;
         const $$createField16_0 = $$createType2;
         const $$createField17_0 = $$createType2;
         const $$createField18_0 = $$createType5;
@@ -587,6 +589,12 @@ export class Certificate {
         }
         if ("Subject" in $$parsedSource) {
             $$parsedSource["Subject"] = $$createField13_0($$parsedSource["Subject"]);
+        }
+        if ("NotBefore" in $$parsedSource) {
+            $$parsedSource["NotBefore"] = $$createField14_0($$parsedSource["NotBefore"]);
+        }
+        if ("NotAfter" in $$parsedSource) {
+            $$parsedSource["NotAfter"] = $$createField14_1($$parsedSource["NotAfter"]);
         }
         if ("Extensions" in $$parsedSource) {
             $$parsedSource["Extensions"] = $$createField16_0($$parsedSource["Extensions"]);

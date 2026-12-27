@@ -13,7 +13,7 @@ type JoinResponse struct {
 }
 
 type RefreshResponse struct {
-	Token        string `json:"token"`
+	Token        string `json:"mfa_token"`
 	RefreshToken string `json:"refresh_token"`
 }
 

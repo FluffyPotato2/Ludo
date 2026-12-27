@@ -1,11 +1,21 @@
-<script setup lang="ts">
+<script setup>
+    import { onMounted, reactive, ref } from 'vue';
+    import Games from './pages/Games.vue';
+    import Login from './pages/Login.vue';
     import TokenLogin from './pages/TokenLogin.vue';
 
-</script>
+    const state = reactive({
+        LoggedIn: false,
+        Account: {},
+        
+    })
 
-<script setup>
+    onMounted(() => {
+        // get auth state and account
+    })
+
 </script>
 
 <template>
-    <TokenLogin />
+    <Login />
 </template>

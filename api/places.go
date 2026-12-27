@@ -25,7 +25,6 @@ func (c *Client) GetPlaces() *GetPlacesResponse {
 	var places GetPlacesResponse
 	json.Unmarshal(data, &places)
 
-	log.Print(places)
 	return &places
 }
 
