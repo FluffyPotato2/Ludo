@@ -41,11 +41,66 @@ export function CreateNewRequestWithBody(url, method, body) {
 }
 
 /**
- * @returns {$CancellablePromise<$models.GetPlacesResponse | null>}
+ * @param {string} url
+ * @param {string} method
+ * @returns {$CancellablePromise<http$0.Response | null>}
  */
-export function GetPlaces() {
-    return $Call.ByID(1983217351).then(/** @type {($result: any) => any} */(($result) => {
-        return $$createType3($result);
+export function CreateNewUnauthorizedRequest(url, method) {
+    return $Call.ByID(343736248, url, method).then(/** @type {($result: any) => any} */(($result) => {
+        return $$createType1($result);
+    }));
+}
+
+/**
+ * @param {string} url
+ * @param {string} method
+ * @param {io$0.Reader} body
+ * @returns {$CancellablePromise<http$0.Response | null>}
+ */
+export function CreateNewUnauthorizedRequestWithBody(url, method, body) {
+    return $Call.ByID(2381374940, url, method, body).then(/** @type {($result: any) => any} */(($result) => {
+        return $$createType1($result);
+    }));
+}
+
+/**
+ * @returns {$CancellablePromise<void>}
+ */
+export function EnsureFreshToken() {
+    return $Call.ByID(144176542);
+}
+
+/**
+ * @param {number} placeId
+ * @returns {$CancellablePromise<[$models.Place | null, number]>}
+ */
+export function GetPlace(placeId) {
+    return $Call.ByID(1012178446, placeId).then(/** @type {($result: any) => any} */(($result) => {
+        $result[0] = $$createType3($result[0]);
+        return $result;
+    }));
+}
+
+/**
+ * @param {string} sort
+ * @param {number} limit
+ * @param {number} offset
+ * @returns {$CancellablePromise<[$models.GetPlacesResponse | null, number]>}
+ */
+export function GetPlaces(sort, limit, offset) {
+    return $Call.ByID(1983217351, sort, limit, offset).then(/** @type {($result: any) => any} */(($result) => {
+        $result[0] = $$createType5($result[0]);
+        return $result;
+    }));
+}
+
+/**
+ * @returns {$CancellablePromise<[boolean, Date]>}
+ */
+export function IsTokenExpired() {
+    return $Call.ByID(896008827).then(/** @type {($result: any) => any} */(($result) => {
+        $result[1] = $Create.DateFromTime($result[1]);
+        return $result;
     }));
 }
 
@@ -77,13 +132,6 @@ export function OpenDeeplink(url) {
 }
 
 /**
- * @returns {$CancellablePromise<void>}
- */
-export function RequestRefresh() {
-    return $Call.ByID(59124177);
-}
-
-/**
  * @param {string} sessionToken
  * @param {string} refreshToken
  * @returns {$CancellablePromise<void>}
@@ -95,5 +143,7 @@ export function SetTokens(sessionToken, refreshToken) {
 // Private type creation functions
 const $$createType0 = http$0.Response.createFrom;
 const $$createType1 = $Create.Nullable($$createType0);
-const $$createType2 = $models.GetPlacesResponse.createFrom;
+const $$createType2 = $models.Place.createFrom;
 const $$createType3 = $Create.Nullable($$createType2);
+const $$createType4 = $models.GetPlacesResponse.createFrom;
+const $$createType5 = $Create.Nullable($$createType4);

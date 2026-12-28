@@ -3,17 +3,21 @@
     import { Client } from '../../bindings/LudoLauncher/api';
     import { Application } from '@wailsio/runtime';
     import { Events } from '@wailsio/runtime';
+    import { useRouter } from 'vue-router';
+    import { KeyService } from '../../bindings/LudoLauncher/key';
+
 
     const sessionToken = ref("")
     const refreshToken = ref("")
 
+    const router = useRouter()
+
     async function onLogin() {
         Client.SetTokens(sessionToken.value, refreshToken.value)
-    }
+        KeyService.SaveTokens(sessionToken.value, refreshToken.value)
 
-    Events.On("logged-in", (isLoggedIn) => {
-        window.SetURL("frontend/src/pages/Games.vue")
-    })    
+        router.push("/games")
+    }
 
 </script>
 

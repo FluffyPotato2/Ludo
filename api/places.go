@@ -8,10 +8,10 @@ import (
 	"net/http"
 )
 
-func (c *Client) GetPlaces() *GetPlacesResponse {
-	resp := c.CreateNewRequest("/places?q=", http.MethodGet)
+func (c *Client) GetPlaces(sort string, limit int, offset int) (*GetPlacesResponse, int) {
+	resp := c.CreateNewRequest(fmt.Sprintf("/places?sort=%s&limit=%d&offset=%d", sort, limit, offset), http.MethodGet)
 	if resp == nil {
-		return nil
+		return nil, 0
 	}
 
 	defer resp.Body.Close()
@@ -19,13 +19,29 @@ func (c *Client) GetPlaces() *GetPlacesResponse {
 	data, err := io.ReadAll(resp.Body)
 	if err != nil {
 		log.Printf("Failed to read response, err: %v", err)
-		return nil
+		return nil, resp.StatusCode
 	}
 
 	var places GetPlacesResponse
 	json.Unmarshal(data, &places)
 
-	return &places
+	return &places, resp.StatusCode
+}
+
+func (c *Client) GetPlace(placeId int) (*Place, int) {
+	resp := c.CreateNewRequest(fmt.Sprintf("/places/%d", placeId), http.MethodGet)
+	defer resp.Body.Close()
+
+	data, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.Printf("Failed to read response, err: %v", err)
+		return nil, resp.StatusCode
+	}
+
+	var place Place
+	json.Unmarshal(data, &place)
+
+	return &place, resp.StatusCode
 }
 
 func (c *Client) JoinPlace(placeId int) {

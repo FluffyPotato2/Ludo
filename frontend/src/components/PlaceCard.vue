@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue';
 import { Client } from '../../bindings/LudoLauncher/api';
+import { useRouter } from 'vue-router';
 
     const props = defineProps({
         Id: Number,
@@ -14,18 +15,19 @@ import { Client } from '../../bindings/LudoLauncher/api';
         Likes: Number,
         Dislikes: Number
     })
+    const router = useRouter()
 
-    async function placeSelected(id) {
-        
+    async function placeSelected() {
+        router.push({name: "place", params: { id: props.Id }})
     }
 
 
 </script>
 
 <template>
-    <div class="flex flex-col">
+    <div class="flex flex-col" @click="placeSelected">
         <div class="overflow-hidden rounded-xl items-center">
-            <img class="h-30 w-96 object-cover" :src="props.ThumbnailUrl" alt="thumbnail">   
+            <img class="aspect-4/2.8 w-full object-cover" :src="props.ThumbnailUrl" alt="thumbnail">   
         </div>
 
          <div class="flex flex-row flex-shirk items-center justify-between">

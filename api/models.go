@@ -12,8 +12,12 @@ type JoinResponse struct {
 	PurchaseToken   string   `json:"purchase_token"`
 }
 
+type RefreshRequest struct {
+	RefreshToken string `json:"refresh_token"`
+}
+
 type RefreshResponse struct {
-	Token        string `json:"mfa_token"`
+	Token        string `json:"token"`
 	RefreshToken string `json:"refresh_token"`
 }
 

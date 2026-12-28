@@ -1,27 +1,29 @@
 package api
 
 import (
-	"context"
 	"fmt"
-	"io"
-	"log"
 	"net/http"
 	"os/exec"
 	"runtime"
+	"sync"
 	"time"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
 )
 
 type Client struct {
-	SiteURL   string
-	ApiURL    string
-	ApiClient *http.Client
+	SiteURL      string
+	ApiURL       string
+	PublicClient *http.Client
+	ApiClient    *http.Client
 
 	App          *application.App
 	User         *User
 	SessionToken string
 	RefreshToken string
+
+	mu        sync.Mutex
+	refreshCh chan error
 }
 
 func (c *Client) OpenDeeplink(url string) error {
@@ -41,59 +43,12 @@ func (c *Client) OpenDeeplink(url string) error {
 	return cmd.Start()
 }
 
-func (c *Client) CreateNewRequest(url string, method string) *http.Response {
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-	defer cancel()
-
-	req, err := http.NewRequestWithContext(ctx, method, c.ApiURL+url, nil)
-	if err != nil {
-		log.Printf("Failed to create request: %v", err)
-		return nil
-	}
-
-	resp, err := c.ApiClient.Do(req)
-	if err != nil {
-		log.Printf("Background request failed: %v", err)
-		return nil
-	}
-
-	if resp.StatusCode != http.StatusOK {
-		log.Printf("Request failed with response code: %v", resp.StatusCode)
-		return nil
-	}
-
-	return resp
-}
-
-func (c *Client) CreateNewRequestWithBody(url string, method string, body io.Reader) *http.Response {
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-	defer cancel()
-
-	req, err := http.NewRequestWithContext(ctx, method, c.ApiURL+url, body)
-	if err != nil {
-		log.Printf("Failed to create request: %v", err)
-		return nil
-	}
-
-	resp, err := c.ApiClient.Do(req)
-	if err != nil {
-		log.Printf("Background request failed: %v", err)
-		return nil
-	}
-
-	if resp.StatusCode != http.StatusOK {
-		log.Printf("Request failed with response code: %v", resp.StatusCode)
-		return nil
-	}
-
-	return resp
-}
-
 func NewClient() *Client {
 	c := &Client{
-		SiteURL:   "https://luduvo.com",
-		ApiURL:    "https://api.luduvo.com",
-		ApiClient: &http.Client{Timeout: 15 * time.Second},
+		SiteURL:      "https://luduvo.com",
+		ApiURL:       "https://api.luduvo.com",
+		PublicClient: &http.Client{Timeout: 15 * time.Second},
+		ApiClient:    &http.Client{Timeout: 15 * time.Second},
 
 		App:          &application.App{},
 		SessionToken: "sessionToken",
